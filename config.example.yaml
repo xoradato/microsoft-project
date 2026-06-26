@@ -1,0 +1,42 @@
+# Copy this to config.yaml and fill it for each exercise.
+# Paths are resolved relative to this file unless absolute.
+
+project:
+  name: "My Project"
+  author: "Author name"
+  start_date: 2026-01-05        # ISO date; the work day starts 08:00
+  src_xlsx: input.xlsx          # workbook with the Tareas and Recursos sheets
+  out_xml: output.xml           # MSPDI XML the engine writes
+
+calendar:
+  name: "Custom (Mon-Sat)"
+  working_hours:                # per weekday; omit a day or use [] for non-working
+    monday:    [["08:00", "12:00"], ["13:00", "16:00"]]
+    tuesday:   [["08:00", "12:00"], ["13:00", "16:00"]]
+    wednesday: [["08:00", "12:00"], ["13:00", "16:00"]]
+    thursday:  [["08:00", "12:00"], ["13:00", "16:00"]]
+    friday:    [["08:00", "12:00"], ["13:00", "16:00"]]
+    saturday:  [["08:00", "12:00"]]
+    sunday:    []
+  minutes_per_day: 420          # keep consistent with working_hours
+  minutes_per_week: 2340
+  days_per_month: 20
+
+# Custom task fields. source: cost copies each task's fixed cost into the field.
+custom_fields:
+  - { field: NUMBER1, alias: "Budgeted cost", source: cost }
+
+# Budget (cost) resources. The engine creates them; assign the amounts to the
+# project summary task in the UI (see references/manual-steps.md).
+budget_resources:
+  - { name: "Investment fund", amount: 50000, group: "Investors" }
+
+# Override only if the workbook differs from the defaults below.
+xlsx:
+  tareas_sheet: "Tareas"
+  recursos_sheet: "Recursos"
+  tareas_columns: [id, name, dur, cost, preds]
+  recursos_columns: [nombre, etiqueta, tipo, grupo, capmax, std, extra, uso, acumular, calendario]
+
+runtime:
+  jvm_path: null                # null = auto-detect; else full path to jvm.dll / libjvm.so

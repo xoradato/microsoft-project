@@ -1,0 +1,12 @@
+# local machine specifics
+config.local.yaml
+
+# generated outputs
+*.mpp
+examples/**/output.xml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/

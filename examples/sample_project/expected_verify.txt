@@ -1,0 +1,11 @@
+=== verify ===
+project:             Sample Website Launch
+calendar:            Sample (Mon-Sat)
+tasks (named):       13
+  summary/phases:    3
+  leaf tasks:        10
+  milestones:        2
+predecessor links:   10
+resources:           7 (budget: 2)
+sum of fixed cost:   6,000.00
+OK

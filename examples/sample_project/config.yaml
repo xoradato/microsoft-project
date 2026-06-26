@@ -1,0 +1,30 @@
+project:
+  name: "Sample Website Launch"
+  author: "Sample Author"
+  start_date: 2026-01-05
+  src_xlsx: input.xlsx
+  out_xml: output.xml
+
+calendar:
+  name: "Sample (Mon-Sat)"
+  working_hours:
+    monday:    [["08:00", "12:00"], ["13:00", "16:00"]]
+    tuesday:   [["08:00", "12:00"], ["13:00", "16:00"]]
+    wednesday: [["08:00", "12:00"], ["13:00", "16:00"]]
+    thursday:  [["08:00", "12:00"], ["13:00", "16:00"]]
+    friday:    [["08:00", "12:00"], ["13:00", "16:00"]]
+    saturday:  [["08:00", "12:00"]]
+    sunday:    []
+  minutes_per_day: 420
+  minutes_per_week: 2340
+  days_per_month: 20
+
+custom_fields:
+  - { field: NUMBER1, alias: "Budgeted cost", source: cost }
+
+budget_resources:
+  - { name: "Seed investment", amount: 50000, group: "Investors" }
+  - { name: "Marketing grant", amount: 10000, group: "Investors" }
+
+runtime:
+  jvm_path: null
